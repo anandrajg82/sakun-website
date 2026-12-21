@@ -15,6 +15,21 @@
     else target.scrollIntoView();
   }));
 
+  /* ---------- pillars on phones: swipe carousel + tabs ---------- */
+  const stackEl = $('.stack'), pTabs = $$('.pillar-tabs button'), pCards = $$('.pillar');
+  pTabs.forEach((b, i) => b.addEventListener('click', () => {
+    const c = pCards[i];
+    stackEl.scrollTo({ left: c.offsetLeft - (stackEl.clientWidth - c.clientWidth) / 2, behavior: 'smooth' });
+  }));
+  const pickTab = () => {
+    const mid = stackEl.scrollLeft + stackEl.clientWidth / 2;
+    let best = 0, bd = 1e9;
+    pCards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    pTabs.forEach((b, j) => b.setAttribute('aria-selected', String(j === best)));
+    stackEl.classList.toggle('swiped', stackEl.scrollLeft > 20);
+  };
+  stackEl.addEventListener('scroll', pickTab, { passive: true });
+
   if (reduce) return;
 
   /* ---------- nav: progress bar, active link, hide on scroll down ---------- */
