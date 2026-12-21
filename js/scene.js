@@ -601,7 +601,6 @@
     };
     card('.card-intro', 0.22, 0.6);
     stations.forEach((c, i) => card(c, ST[i] - 1.05, ST[i] - 0.12));
-    card('.card-final', MAXX - 0.4, null);
 
     RS.forEach((rs, i) => {
       const t0 = T(rs), t1 = T(rs + 0.11);
@@ -615,6 +614,9 @@
       .fromTo('.confetti i', { y: 0, x: 0, rotation: 0, autoAlpha: 1 },
         { y: () => innerHeight * (0.6 + Math.random() * 0.5), x: () => (Math.random() - 0.5) * 160, rotation: () => Math.random() * 720,
           duration: 0.26, stagger: { each: 0.003, from: 'random' }, ease: 'power1.in', immediateRender: false }, TOT - 0.22);
+
+    // phones: the logo bar steps aside once the ride starts, and returns after it
+    ScrollTrigger.create({ start: () => Math.round(T(0.15) * innerHeight * 1.05), end: () => dist(), toggleClass: { targets: document.body, className: 'riding' } });
 
     // stop drawing once the scene has scrolled out of view (saves battery on phones)
     ScrollTrigger.create({ trigger: '.journey', start: 'top bottom', end: () => '+=' + (dist() + innerHeight * 2), onToggle: s => { active = s.isActive; } });
