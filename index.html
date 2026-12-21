@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sakun — Independent insurance guidance for Malaysians</title>
+  <meta name="description" content="Sakun is a team of young Malaysian insurance specialists who don't sell insurance or earn commissions — independent policy guidance, plain-English comparisons and claim support.">
+  <meta name="theme-color" content="#15395B">
+  <link rel="icon" type="image/png" href="assets/sakun-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ SVG SYMBOL LIBRARY (scenery) ============ -->
+<svg id="lib" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse">
+      <rect x="3" y="4" width="8" height="11" rx="1" fill="#EAF2F7" opacity=".55"/>
+    </pattern>
+    <pattern id="floors" width="8" height="7" patternUnits="userSpaceOnUse"><rect width="8" height="1.4" fill="#8193A6" opacity=".35"/></pattern>
+    <pattern id="win2" width="12" height="16" patternUnits="userSpaceOnUse">
+      <rect x="3" y="3" width="6" height="9" rx="1" fill="#FFF3C9" opacity=".9"/>
+    </pattern>
+  </defs>
+
+  <symbol id="cloud" viewBox="0 0 220 60">
+    <path d="M8 56 C14 40 34 38 46 44 C52 26 76 20 92 30 C104 14 134 14 146 30 C162 24 184 30 188 44 C202 42 214 48 214 56 Z" fill="currentColor"/>
+    <path d="M24 56 C70 50 150 50 206 56Z" fill="#000" opacity=".04"/>
+  </symbol>
+
+  <symbol id="bird" viewBox="0 0 30 12">
+    <path d="M1 9 Q8 2 15 8 Q22 2 29 9" fill="none" stroke="#3E5568" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="palm" viewBox="0 0 120 230">
+    <path d="M60 230 C64 170 52 110 66 50" stroke="#8A6A4D" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M58 210h7M57 180h7M55 150h7M56 120h7M59 90h7" stroke="#6F5440" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#4E7F5B">
+      <path d="M66 50 C46 34 20 38 2 62 C24 50 44 50 66 50Z"/><path d="M66 50 C88 32 110 36 120 62 C102 50 86 50 66 50Z"/>
+      <path d="M66 50 C52 54 38 74 34 100 C44 80 54 64 66 50Z"/><path d="M66 50 C82 56 94 76 98 100 C88 80 76 64 66 50Z"/>
+    </g>
+    <g fill="#6A9A6B"><path d="M66 50 C56 24 38 12 20 14 C40 22 54 34 66 50Z"/><path d="M66 50 C76 22 94 10 112 16 C94 20 78 34 66 50Z"/></g>
+    <circle cx="63" cy="55" r="4" fill="#6B5138"/><circle cx="70" cy="56" r="4" fill="#7A5E43"/>
+  </symbol>
+
+  <symbol id="raintree" viewBox="0 0 200 150">
+    <path d="M100 150 C102 125 98 110 100 92 M100 112 C84 102 70 98 56 94 M100 106 C116 98 132 94 146 90" stroke="#6B5138" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M10 80 C10 56 40 44 62 48 C72 30 104 24 124 36 C146 28 182 40 188 62 C198 70 194 88 176 90 C150 96 120 92 100 94 C70 96 40 98 22 94 C12 92 8 86 10 80Z" fill="#5D8F62"/>
+    <path d="M40 60 C56 50 76 50 86 44 C100 34 122 34 134 44 C150 40 168 48 170 60 C140 58 100 62 40 66Z" fill="#74A676"/>
+  </symbol>
+
+  <symbol id="bush" viewBox="0 0 120 60">
+    <path d="M4 60 C2 44 16 34 30 38 C36 22 60 18 72 30 C86 22 110 30 112 46 C118 50 118 58 116 60Z" fill="#5D8F62"/>
+    <g fill="#C8483F"><circle cx="40" cy="36" r="4"/><circle cx="78" cy="32" r="4"/><circle cx="98" cy="44" r="3.5"/></g>
+  </symbol>
+
+  <symbol id="kampung" viewBox="0 0 240 180">
+    <ellipse cx="120" cy="178" rx="112" ry="4" fill="#000" opacity=".08"/>
+    <g fill="#5E4330"><rect x="40" y="132" width="6" height="48"/><rect x="80" y="132" width="6" height="48"/><rect x="120" y="132" width="6" height="48"/><rect x="160" y="132" width="6" height="48"/><rect x="222" y="134" width="5" height="46"/></g>
+    <rect x="30" y="80" width="150" height="56" fill="#B98454"/>
+    <path d="M30 94h150M30 108h150M30 122h150" stroke="#A06E42" stroke-width="1.5" opacity=".6"/>
+    <g fill="#7A5236"><rect x="46" y="90" width="20" height="34"/><rect x="96" y="90" width="20" height="34"/><rect x="142" y="90" width="20" height="34"/></g>
+    <path d="M46 97h20M46 104h20M46 111h20M46 118h20M96 97h20M96 104h20M96 111h20M96 118h20M142 97h20M142 104h20M142 111h20M142 118h20" stroke="#A06E42" stroke-width="1.6"/>
+    <polygon points="14,86 105,20 196,86" fill="#8E4A36"/>
+    <polygon points="105,20 196,86 150,86" fill="#000" opacity=".1"/>
+    <path d="M14 86 H196" stroke="#5E3326" stroke-width="4"/>
+    <polygon points="76,66 105,40 134,66" fill="#D9B98A"/>
+    <path d="M105 66 V44 M105 66 L88 54 M105 66 L122 54 M105 66 L82 62 M105 66 L128 62" stroke="#A9825A" stroke-width="2"/>
+    <path d="M96 28 L105 12 L114 28" stroke="#5E3326" stroke-width="3" fill="none"/>
+    <rect x="180" y="100" width="50" height="36" fill="#C49262"/>
+    <polygon points="172,104 205,82 238,104" fill="#8E4A36"/>
+    <rect x="196" y="108" width="18" height="28" fill="#6B4A32"/>
+    <path d="M200 136 L212 180 M214 136 L226 180 M203 147h13 M206 158h13 M209 169h13" stroke="#5E4330" stroke-width="3"/>
+    <ellipse cx="20" cy="172" rx="9" ry="8" fill="#7A5236"/>
+  </symbol>
+
+  <symbol id="shophouse" viewBox="0 0 240 200">
+    <path d="M0 32 L14 18 H226 L240 32Z" fill="#9C5340"/>
+    <rect x="0" y="40" width="80" height="160" fill="#E4C3A0"/>
+    <path d="M0 42 V30 Q40 20 80 30 V42Z" fill="#F1E9DA"/>
+    <rect x="0" y="40" width="80" height="6" fill="#F1E9DA"/>
+    <rect x="0" y="46" width="5" height="154" fill="#fff" opacity=".3"/><rect x="75" y="46" width="5" height="154" fill="#000" opacity=".06"/>
+    <rect x="11" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="13" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M19 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="32" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="34" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M40 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="53" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="55" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M61 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="0" y="106" width="80" height="6" fill="#F1E9DA"/>
+    <rect x="0" y="112" width="80" height="9" fill="#9C5340"/>
+    <rect x="12" y="125" width="56" height="10" rx="2" fill="#2F4858"/>
+    <path d="M18 130 h22 M46 130 h14" stroke="#E2CF9C" stroke-width="2"/>
+    <path d="M10 200 V164 a30 22 0 0 1 60 0 V200Z" fill="#5B4A42"/>
+    <rect x="30" y="168" width="20" height="32" fill="#8C6B4F"/>
+    <rect x="80" y="40" width="80" height="160" fill="#A7C5BE"/>
+    <path d="M80 42 V30 Q120 20 160 30 V42Z" fill="#F1E9DA"/>
+    <rect x="80" y="40" width="80" height="6" fill="#F1E9DA"/>
+    <rect x="80" y="46" width="5" height="154" fill="#fff" opacity=".3"/><rect x="155" y="46" width="5" height="154" fill="#000" opacity=".06"/>
+    <rect x="91" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="93" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M99 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="112" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="114" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M120 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="133" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="135" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M141 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="80" y="106" width="80" height="6" fill="#F1E9DA"/>
+    <rect x="80" y="112" width="80" height="9" fill="#9C5340"/>
+    <rect x="92" y="125" width="56" height="10" rx="2" fill="#2F4858"/>
+    <path d="M98 130 h22 M126 130 h14" stroke="#E2CF9C" stroke-width="2"/>
+    <path d="M90 200 V164 a30 22 0 0 1 60 0 V200Z" fill="#5B4A42"/>
+    <rect x="110" y="168" width="20" height="32" fill="#8C6B4F"/>
+    <rect x="160" y="40" width="80" height="160" fill="#E2CF9C"/>
+    <path d="M160 42 V30 Q200 20 240 30 V42Z" fill="#F1E9DA"/>
+    <rect x="160" y="40" width="80" height="6" fill="#F1E9DA"/>
+    <rect x="160" y="46" width="5" height="154" fill="#fff" opacity=".3"/><rect x="235" y="46" width="5" height="154" fill="#000" opacity=".06"/>
+    <rect x="171" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="173" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M179 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="192" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="194" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M200 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="213" y="60" width="16" height="38" rx="8" fill="#F1E9DA"/>
+    <rect x="215" y="63" width="12" height="33" rx="6" fill="#4C7466"/>
+    <path d="M221 63 V96" stroke="#3B5D52" stroke-width="1.4"/>
+    <rect x="160" y="106" width="80" height="6" fill="#F1E9DA"/>
+    <rect x="160" y="112" width="80" height="9" fill="#9C5340"/>
+    <rect x="172" y="125" width="56" height="10" rx="2" fill="#2F4858"/>
+    <path d="M178 130 h22 M206 130 h14" stroke="#E2CF9C" stroke-width="2"/>
+    <path d="M170 200 V164 a30 22 0 0 1 60 0 V200Z" fill="#5B4A42"/>
+    <rect x="190" y="168" width="20" height="32" fill="#8C6B4F"/>
+    </symbol>
+
+  <symbol id="clocktower" viewBox="0 0 220 200">
+    <rect x="0" y="96" width="220" height="104" fill="#A64A3E"/>
+    <polygon points="0,96 18,82 202,82 220,96" fill="#7C3229"/>
+    <rect x="12" y="110" width="16" height="24" fill="#F2EADF"/>
+    <rect x="15" y="113" width="10" height="18" fill="#6A2A23"/>
+    <rect x="42" y="110" width="16" height="24" fill="#F2EADF"/>
+    <rect x="45" y="113" width="10" height="18" fill="#6A2A23"/>
+    <rect x="72" y="110" width="16" height="24" fill="#F2EADF"/>
+    <rect x="75" y="113" width="10" height="18" fill="#6A2A23"/>
+    <rect x="102" y="110" width="16" height="24" fill="#F2EADF"/>
+    <rect x="105" y="113" width="10" height="18" fill="#6A2A23"/>
+    <rect x="132" y="110" width="16" height="24" fill="#F2EADF"/>
+    <rect x="135" y="113" width="10" height="18" fill="#6A2A23"/>
+    <rect x="162" y="110" width="16" height="24" fill="#F2EADF"/>
+    <rect x="165" y="113" width="10" height="18" fill="#6A2A23"/>
+    <rect x="192" y="110" width="16" height="24" fill="#F2EADF"/>
+    <rect x="195" y="113" width="10" height="18" fill="#6A2A23"/>
+    <rect x="12" y="148" width="16" height="24" fill="#F2EADF"/>
+    <rect x="15" y="151" width="10" height="18" fill="#6A2A23"/>
+    <rect x="42" y="148" width="16" height="24" fill="#F2EADF"/>
+    <rect x="45" y="151" width="10" height="18" fill="#6A2A23"/>
+    <rect x="72" y="148" width="16" height="24" fill="#F2EADF"/>
+    <rect x="75" y="151" width="10" height="18" fill="#6A2A23"/>
+    <rect x="132" y="148" width="16" height="24" fill="#F2EADF"/>
+    <rect x="135" y="151" width="10" height="18" fill="#6A2A23"/>
+    <rect x="162" y="148" width="16" height="24" fill="#F2EADF"/>
+    <rect x="165" y="151" width="10" height="18" fill="#6A2A23"/>
+    <rect x="192" y="148" width="16" height="24" fill="#F2EADF"/>
+    <rect x="195" y="151" width="10" height="18" fill="#6A2A23"/>
+    <path d="M100 200 V172 a10 10 0 0 1 20 0 V200Z" fill="#4A1E1A"/>
+    <rect x="88" y="30" width="44" height="66" fill="#A64A3E"/>
+    <rect x="110" y="30" width="22" height="66" fill="#000" opacity=".08"/>
+    <polygon points="82,32 110,6 138,32" fill="#7C3229"/>
+    <circle cx="110" cy="52" r="11" fill="#F2EADF"/><path d="M110 52 V45 M110 52 h5" stroke="#4A1E1A" stroke-width="2" stroke-linecap="round"/>
+    <rect x="98" y="72" width="24" height="14" fill="#6A2A23"/>
+    </symbol>
+
+  <symbol id="jamek" viewBox="0 0 260 200">
+    <rect x="14" y="44" width="14" height="156" fill="#B0614A"/>
+    <rect x="14" y="56" width="14" height="5" fill="#F2EADF"/>
+    <rect x="14" y="78" width="14" height="5" fill="#F2EADF"/>
+    <rect x="14" y="100" width="14" height="5" fill="#F2EADF"/>
+    <rect x="14" y="122" width="14" height="5" fill="#F2EADF"/>
+    <rect x="14" y="144" width="14" height="5" fill="#F2EADF"/>
+    <rect x="14" y="166" width="14" height="5" fill="#F2EADF"/>
+    <rect x="14" y="188" width="14" height="5" fill="#F2EADF"/>
+    <rect x="10" y="38" width="22" height="6" fill="#F2EADF"/>
+    <path d="M12 38 Q21 16 30 38Z" fill="#F2EADF"/>
+    <path d="M21 22 V10" stroke="#C9A04A" stroke-width="2"/><circle cx="21" cy="9" r="2.4" fill="#C9A04A"/>
+    <rect x="232" y="44" width="14" height="156" fill="#B0614A"/>
+    <rect x="232" y="56" width="14" height="5" fill="#F2EADF"/>
+    <rect x="232" y="78" width="14" height="5" fill="#F2EADF"/>
+    <rect x="232" y="100" width="14" height="5" fill="#F2EADF"/>
+    <rect x="232" y="122" width="14" height="5" fill="#F2EADF"/>
+    <rect x="232" y="144" width="14" height="5" fill="#F2EADF"/>
+    <rect x="232" y="166" width="14" height="5" fill="#F2EADF"/>
+    <rect x="232" y="188" width="14" height="5" fill="#F2EADF"/>
+    <rect x="228" y="38" width="22" height="6" fill="#F2EADF"/>
+    <path d="M230 38 Q239 16 248 38Z" fill="#F2EADF"/>
+    <path d="M239 22 V10" stroke="#C9A04A" stroke-width="2"/><circle cx="239" cy="9" r="2.4" fill="#C9A04A"/>
+    <rect x="44" y="120" width="172" height="80" fill="#B0614A"/>
+    <rect x="44" y="130" width="172" height="5" fill="#F2EADF"/><rect x="44" y="160" width="172" height="4" fill="#F2EADF"/>
+    <rect x="44" y="114" width="172" height="7" fill="#F2EADF"/>
+    <path d="M58 200 V176 a11 11 0 0 1 22 0 V200Z" fill="#F2EADF"/><path d="M62 200 V178 a7 7 0 0 1 14 0 V200Z" fill="#5B3A30"/>
+    <path d="M90 200 V176 a11 11 0 0 1 22 0 V200Z" fill="#F2EADF"/><path d="M94 200 V178 a7 7 0 0 1 14 0 V200Z" fill="#5B3A30"/>
+    <path d="M122 200 V176 a11 11 0 0 1 22 0 V200Z" fill="#F2EADF"/><path d="M126 200 V178 a7 7 0 0 1 14 0 V200Z" fill="#5B3A30"/>
+    <path d="M154 200 V176 a11 11 0 0 1 22 0 V200Z" fill="#F2EADF"/><path d="M158 200 V178 a7 7 0 0 1 14 0 V200Z" fill="#5B3A30"/>
+    <path d="M186 200 V176 a11 11 0 0 1 22 0 V200Z" fill="#F2EADF"/><path d="M190 200 V178 a7 7 0 0 1 14 0 V200Z" fill="#5B3A30"/>
+    <path d="M62 114 C62 92 74 92 80 76 C86 92 98 92 98 114Z" fill="#F2EADF"/>
+    <path d="M80 92 C86 98 98 92 98 114 H80Z" fill="#000" opacity=".06"/>
+    <path d="M80 76 V64" stroke="#C9A04A" stroke-width="2"/><circle cx="80" cy="63" r="2.6" fill="#C9A04A"/>
+    <path d="M162 114 C162 92 174 92 180 76 C186 92 198 92 198 114Z" fill="#F2EADF"/>
+    <path d="M180 92 C186 98 198 92 198 114 H180Z" fill="#000" opacity=".06"/>
+    <path d="M180 76 V64" stroke="#C9A04A" stroke-width="2"/><circle cx="180" cy="63" r="2.6" fill="#C9A04A"/>
+    <rect x="108" y="96" width="44" height="12" fill="#F2EADF"/>
+    <path d="M104 108 C104 86 124 66 130 50 C136 66 156 86 156 108Z" fill="#F2EADF"/>
+    <path d="M130 66 C136 72 156 86 156 108 H130Z" fill="#000" opacity=".06"/>
+    <path d="M130 50 V38" stroke="#C9A04A" stroke-width="2"/><circle cx="130" cy="37" r="2.6" fill="#C9A04A"/>
+    </symbol>
+
+  <symbol id="samad" viewBox="0 0 340 240">
+    <rect x="0" y="130" width="340" height="110" fill="#B0614A"/>
+    <rect x="0" y="124" width="340" height="8" fill="#F2EADF"/>
+    <rect x="0" y="146" width="340" height="5" fill="#F2EADF"/><rect x="0" y="188" width="340" height="5" fill="#F2EADF"/>
+    <path d="M8 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M8 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M38 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M38 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M68 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M68 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M98 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M98 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M128 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M128 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M158 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M158 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M188 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M188 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M218 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M218 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M248 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M248 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M278 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M278 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <path d="M308 184 V164 a9 9 0 0 1 18 0 V184Z" fill="#5B3A30"/>
+    <path d="M308 240 V208 a9 9 0 0 1 18 0 V240Z" fill="#5B3A30"/>
+    <rect x="152" y="54" width="36" height="76" fill="#B0614A"/>
+    <rect x="170" y="54" width="18" height="76" fill="#000" opacity=".08"/>
+    <rect x="152" y="74" width="36" height="4" fill="#F2EADF"/><rect x="152" y="104" width="36" height="4" fill="#F2EADF"/>
+    <circle cx="170" cy="90" r="9" fill="#F2EADF"/><path d="M170 90 V84 M170 90 h4" stroke="#5B3A30" stroke-width="1.8"/>
+    <rect x="148" y="48" width="44" height="7" fill="#F2EADF"/>
+    <path d="M148 48 C148 25.6 166 24 170 16 C174 24 192 25.6 192 48Z" fill="#6FA393"/><path d="M170 16 V6" stroke="#C9A04A" stroke-width="2"/>
+    <rect x="52" y="92" width="22" height="38" fill="#B0614A"/>
+    <rect x="49" y="88" width="28" height="5" fill="#F2EADF"/>
+    <path d="M49 88 C49 72.6 59 74 63 66 C67 74 77 72.6 77 88Z" fill="#6FA393"/><path d="M63 66 V56" stroke="#C9A04A" stroke-width="2"/>
+    <rect x="266" y="92" width="22" height="38" fill="#B0614A"/>
+    <rect x="263" y="88" width="28" height="5" fill="#F2EADF"/>
+    <path d="M263 88 C263 72.6 273 74 277 66 C281 74 291 72.6 291 88Z" fill="#6FA393"/><path d="M277 66 V56" stroke="#C9A04A" stroke-width="2"/>
+    <rect x="12" y="112" width="8" height="12" fill="#F2EADF"/>
+    <path d="M10 112 C10 103.6 12 108 16 100 C20 108 22 103.6 22 112Z" fill="#F2EADF"/><path d="M16 100 V90" stroke="#C9A04A" stroke-width="2"/>
+    <rect x="108" y="112" width="8" height="12" fill="#F2EADF"/>
+    <path d="M106 112 C106 103.6 108 108 112 100 C116 108 118 103.6 118 112Z" fill="#F2EADF"/><path d="M112 100 V90" stroke="#C9A04A" stroke-width="2"/>
+    <rect x="224" y="112" width="8" height="12" fill="#F2EADF"/>
+    <path d="M222 112 C222 103.6 224 108 228 100 C232 108 234 103.6 234 112Z" fill="#F2EADF"/><path d="M228 100 V90" stroke="#C9A04A" stroke-width="2"/>
+    <rect x="320" y="112" width="8" height="12" fill="#F2EADF"/>
+    <path d="M318 112 C318 103.6 320 108 324 100 C328 108 330 103.6 330 112Z" fill="#F2EADF"/><path d="M324 100 V90" stroke="#C9A04A" stroke-width="2"/>
+    </symbol>
+
+  <symbol id="afamosa" viewBox="0 0 220 160">
+    <polygon points="0,160 34,160 34,92 22,98 10,116 4,138" fill="#9A9184"/>
+    <polygon points="220,160 186,160 186,96 196,104 210,124 216,146" fill="#9A9184"/>
+    <rect x="34" y="56" width="152" height="104" fill="#ADA496"/>
+    <rect x="110" y="56" width="76" height="104" fill="#000" opacity=".08"/>
+    <rect x="62" y="34" width="96" height="24" fill="#B8AFA1"/>
+    <rect x="88" y="16" width="44" height="20" fill="#B8AFA1"/>
+    <rect x="98" y="20" width="24" height="12" fill="#8C8376"/>
+    <path d="M84 160 V112 a26 26 0 0 1 52 0 V160Z" fill="#4A443C"/>
+    <path d="M78 112 a32 32 0 0 1 64 0" stroke="#C9C0B2" stroke-width="5" fill="none"/>
+    <path d="M34 70h40 M146 70h40" stroke="#8C8376" stroke-width="1.5" opacity=".7"/>
+    <path d="M34 86h40 M146 86h40" stroke="#8C8376" stroke-width="1.5" opacity=".7"/>
+    <path d="M34 102h40 M146 102h40" stroke="#8C8376" stroke-width="1.5" opacity=".7"/>
+    <path d="M34 118h40 M146 118h40" stroke="#8C8376" stroke-width="1.5" opacity=".7"/>
+    <path d="M34 134h40 M146 134h40" stroke="#8C8376" stroke-width="1.5" opacity=".7"/>
+    <path d="M34 150h40 M146 150h40" stroke="#8C8376" stroke-width="1.5" opacity=".7"/>
+    <rect x="150" y="146" width="44" height="7" rx="3.5" fill="#4A443C" transform="rotate(-8 172 150)"/>
+    <circle cx="158" cy="156" r="5" fill="#4A443C"/><circle cx="182" cy="156" r="5" fill="#4A443C"/>
+    </symbol>
+
+  <symbol id="christchurch" viewBox="0 0 190 200">
+    <rect x="20" y="92" width="150" height="108" fill="#A64A3E"/>
+    <rect x="95" y="92" width="75" height="108" fill="#000" opacity=".08"/>
+    <polygon points="10,96 95,52 180,96" fill="#7C3229"/>
+    <rect x="78" y="26" width="34" height="36" fill="#A64A3E"/>
+    <polygon points="72,28 95,8 118,28" fill="#7C3229"/>
+    <path d="M88 46 a7 7 0 0 1 14 0 V58 H88Z" fill="#F2EADF"/>
+    <circle cx="95" cy="80" r="9" fill="#F2EADF"/><circle cx="95" cy="80" r="5" fill="#6A2A23"/>
+    <path d="M34 150 V122 a6 6 0 0 1 12 0 V150Z" fill="#F2EADF"/><path d="M37 148 V124 a3 3 0 0 1 6 0 V148Z" fill="#6A2A23"/>
+    <path d="M62 150 V122 a6 6 0 0 1 12 0 V150Z" fill="#F2EADF"/><path d="M65 148 V124 a3 3 0 0 1 6 0 V148Z" fill="#6A2A23"/>
+    <path d="M116 150 V122 a6 6 0 0 1 12 0 V150Z" fill="#F2EADF"/><path d="M119 148 V124 a3 3 0 0 1 6 0 V148Z" fill="#6A2A23"/>
+    <path d="M144 150 V122 a6 6 0 0 1 12 0 V150Z" fill="#F2EADF"/><path d="M147 148 V124 a3 3 0 0 1 6 0 V148Z" fill="#6A2A23"/>
+    <path d="M84 200 V166 a11 11 0 0 1 22 0 V200Z" fill="#F2EADF"/><path d="M88 200 V168 a7 7 0 0 1 14 0 V200Z" fill="#4A1E1A"/>
+    <rect x="20" y="186" width="150" height="6" fill="#F2EADF" opacity=".8"/>
+    </symbol>
+
+  <symbol id="klstation" viewBox="0 0 340 210">
+    <rect x="0" y="118" width="340" height="92" fill="#EFE6D6"/>
+    <rect x="0" y="112" width="340" height="8" fill="#D9CCB6"/>
+    <rect x="0" y="160" width="340" height="5" fill="#D9CCB6"/>
+    <path d="M6 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M6 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M34 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M34 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M62 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M62 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M90 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M90 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M118 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M118 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M146 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M146 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M174 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M174 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M202 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M202 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M230 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M230 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M258 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M258 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M286 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M286 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <path d="M314 156 V136 a8 8 0 0 1 16 0 V156Z" fill="#8C7A64"/>
+    <path d="M314 210 V180 a8 8 0 0 1 16 0 V210Z" fill="#8C7A64"/>
+    <rect x="8" y="70" width="28" height="48" fill="#EFE6D6"/>
+    <rect x="22" y="70" width="14" height="48" fill="#000" opacity=".06"/>
+    <rect x="10" y="56" width="24" height="14" fill="#EFE6D6"/><path d="M7 56 C7 39.2 22 36.8 22 29.599999999999998 C22 36.8 37 39.2 37 56Z" fill="#E3D7C2"/><path d="M13 70 V62 M31 70 V62" stroke="#B9A88E" stroke-width="2"/>
+    <rect x="304" y="70" width="28" height="48" fill="#EFE6D6"/>
+    <rect x="318" y="70" width="14" height="48" fill="#000" opacity=".06"/>
+    <rect x="306" y="56" width="24" height="14" fill="#EFE6D6"/><path d="M303 56 C303 39.2 318 36.8 318 29.599999999999998 C318 36.8 333 39.2 333 56Z" fill="#E3D7C2"/><path d="M309 70 V62 M327 70 V62" stroke="#B9A88E" stroke-width="2"/>
+    <rect x="72" y="100" width="16" height="12" fill="#EFE6D6"/><path d="M69 100 C69 88.8 80 87.2 80 82.4 C80 87.2 91 88.8 91 100Z" fill="#E3D7C2"/><path d="M75 112 V106 M85 112 V106" stroke="#B9A88E" stroke-width="2"/>
+    <rect x="122" y="100" width="16" height="12" fill="#EFE6D6"/><path d="M119 100 C119 88.8 130 87.2 130 82.4 C130 87.2 141 88.8 141 100Z" fill="#E3D7C2"/><path d="M125 112 V106 M135 112 V106" stroke="#B9A88E" stroke-width="2"/>
+    <rect x="202" y="100" width="16" height="12" fill="#EFE6D6"/><path d="M199 100 C199 88.8 210 87.2 210 82.4 C210 87.2 221 88.8 221 100Z" fill="#E3D7C2"/><path d="M205 112 V106 M215 112 V106" stroke="#B9A88E" stroke-width="2"/>
+    <rect x="252" y="100" width="16" height="12" fill="#EFE6D6"/><path d="M249 100 C249 88.8 260 87.2 260 82.4 C260 87.2 271 88.8 271 100Z" fill="#E3D7C2"/><path d="M255 112 V106 M265 112 V106" stroke="#B9A88E" stroke-width="2"/>
+    <rect x="148" y="60" width="44" height="52" fill="#EFE6D6"/>
+    <rect x="170" y="60" width="22" height="52" fill="#000" opacity=".06"/>
+    <rect x="152" y="46" width="36" height="14" fill="#EFE6D6"/><path d="M149 46 C149 20.8 170 17.2 170 6.399999999999999 C170 17.2 191 20.8 191 46Z" fill="#E3D7C2"/><path d="M155 60 V52 M185 60 V52" stroke="#B9A88E" stroke-width="2"/>
+    <path d="M40 112 V96" stroke="#D9CCB6" stroke-width="3"/><circle cx="40" cy="94" r="3" fill="#E3D7C2"/>
+    <path d="M100 112 V96" stroke="#D9CCB6" stroke-width="3"/><circle cx="100" cy="94" r="3" fill="#E3D7C2"/>
+    <path d="M160 112 V96" stroke="#D9CCB6" stroke-width="3"/><circle cx="160" cy="94" r="3" fill="#E3D7C2"/>
+    <path d="M220 112 V96" stroke="#D9CCB6" stroke-width="3"/><circle cx="220" cy="94" r="3" fill="#E3D7C2"/>
+    <path d="M280 112 V96" stroke="#D9CCB6" stroke-width="3"/><circle cx="280" cy="94" r="3" fill="#E3D7C2"/>
+    </symbol>
+
+  <symbol id="maybank" viewBox="0 0 130 460">
+    <rect x="10" y="210" width="30" height="250" fill="#A9BACA"/>
+    <polygon points="34,460 100,460 100,96 70,46 34,74" fill="#BAC7D3"/>
+    <polygon points="70,46 100,96 100,460 70,460" fill="#A2B2C1"/>
+    <rect x="34" y="96" width="66" height="364" fill="url(#floors)"/>
+    <polygon points="100,150 120,170 120,460 100,460" fill="#93A5B6"/>
+    <path d="M52 80 V460" stroke="#E3EAF0" stroke-width="2.5" opacity=".7"/>
+    <path d="M70 46 V20" stroke="#A2B2C1" stroke-width="3"/>
+  </symbol>
+
+  <symbol id="office" viewBox="0 0 80 300">
+    <rect x="0" y="0" width="80" height="300" fill="currentColor"/>
+    <rect x="40" y="0" width="40" height="300" fill="#000" opacity=".07"/>
+    <rect x="0" y="0" width="80" height="300" fill="url(#win)"/>
+    <rect x="0" y="0" width="80" height="6" fill="#fff" opacity=".35"/>
+  </symbol>
+
+  <symbol id="twins" viewBox="0 0 230 500">
+    <rect x="26" y="180" width="68" height="320" fill="#BAC7D3"/>
+    <rect x="60" y="180" width="34" height="320" fill="#A2B2C1"/>
+    <rect x="26" y="180" width="68" height="2" fill="#DDE5EC"/>
+    <rect x="30" y="132" width="60" height="48" fill="#BAC7D3"/>
+    <rect x="60" y="132" width="30" height="48" fill="#A2B2C1"/>
+    <rect x="30" y="132" width="60" height="2" fill="#DDE5EC"/>
+    <rect x="34" y="98" width="52" height="34" fill="#BAC7D3"/>
+    <rect x="60" y="98" width="26" height="34" fill="#A2B2C1"/>
+    <rect x="34" y="98" width="52" height="2" fill="#DDE5EC"/>
+    <rect x="39" y="74" width="42" height="24" fill="#BAC7D3"/>
+    <rect x="60" y="74" width="21" height="24" fill="#A2B2C1"/>
+    <rect x="39" y="74" width="42" height="2" fill="#DDE5EC"/>
+    <rect x="44" y="56" width="32" height="18" fill="#BAC7D3"/>
+    <rect x="60" y="56" width="16" height="18" fill="#A2B2C1"/>
+    <rect x="44" y="56" width="32" height="2" fill="#DDE5EC"/>
+    <rect x="49" y="44" width="22" height="12" fill="#BAC7D3"/>
+    <rect x="60" y="44" width="11" height="12" fill="#A2B2C1"/>
+    <rect x="49" y="44" width="22" height="2" fill="#DDE5EC"/>
+    <rect x="26" y="180" width="68" height="320" fill="url(#floors)"/>
+    <rect x="33" y="180" width="3" height="320" fill="#E3EAF0" opacity=".8"/>
+    <circle cx="60" cy="38" r="6" fill="#C9D4DE"/><circle cx="60" cy="29" r="4.5" fill="#C9D4DE"/><circle cx="60" cy="22" r="3" fill="#C9D4DE"/>
+    <path d="M60 20 V0" stroke="#A2B2C1" stroke-width="2.5"/>
+    <rect x="136" y="180" width="68" height="320" fill="#BAC7D3"/>
+    <rect x="170" y="180" width="34" height="320" fill="#A2B2C1"/>
+    <rect x="136" y="180" width="68" height="2" fill="#DDE5EC"/>
+    <rect x="140" y="132" width="60" height="48" fill="#BAC7D3"/>
+    <rect x="170" y="132" width="30" height="48" fill="#A2B2C1"/>
+    <rect x="140" y="132" width="60" height="2" fill="#DDE5EC"/>
+    <rect x="144" y="98" width="52" height="34" fill="#BAC7D3"/>
+    <rect x="170" y="98" width="26" height="34" fill="#A2B2C1"/>
+    <rect x="144" y="98" width="52" height="2" fill="#DDE5EC"/>
+    <rect x="149" y="74" width="42" height="24" fill="#BAC7D3"/>
+    <rect x="170" y="74" width="21" height="24" fill="#A2B2C1"/>
+    <rect x="149" y="74" width="42" height="2" fill="#DDE5EC"/>
+    <rect x="154" y="56" width="32" height="18" fill="#BAC7D3"/>
+    <rect x="170" y="56" width="16" height="18" fill="#A2B2C1"/>
+    <rect x="154" y="56" width="32" height="2" fill="#DDE5EC"/>
+    <rect x="159" y="44" width="22" height="12" fill="#BAC7D3"/>
+    <rect x="170" y="44" width="11" height="12" fill="#A2B2C1"/>
+    <rect x="159" y="44" width="22" height="2" fill="#DDE5EC"/>
+    <rect x="136" y="180" width="68" height="320" fill="url(#floors)"/>
+    <rect x="143" y="180" width="3" height="320" fill="#E3EAF0" opacity=".8"/>
+    <circle cx="170" cy="38" r="6" fill="#C9D4DE"/><circle cx="170" cy="29" r="4.5" fill="#C9D4DE"/><circle cx="170" cy="22" r="3" fill="#C9D4DE"/>
+    <path d="M170 20 V0" stroke="#A2B2C1" stroke-width="2.5"/>
+    <rect x="94" y="300" width="42" height="9" fill="#8FA2B4"/>
+    <path d="M115 309 L98 352 M115 309 L132 352" stroke="#8FA2B4" stroke-width="4"/>
+    </symbol>
+
+  <symbol id="kltower" viewBox="0 0 80 420">
+    <polygon points="34,150 46,150 50,420 30,420" fill="#B3C1CE"/>
+    <polygon points="40,150 46,150 50,420 40,420" fill="#A0B0BF"/>
+    <polygon points="34,150 46,150 64,128 16,128" fill="#A0B0BF"/>
+    <rect x="14" y="112" width="52" height="16" rx="6" fill="#C9D4DE"/>
+    <rect x="14" y="118" width="52" height="4" fill="#7F93A6"/>
+    <path d="M18 112 Q40 88 62 112Z" fill="#B3C1CE"/>
+    <rect x="38" y="40" width="4" height="60" fill="#A0B0BF"/><rect x="35" y="70" width="10" height="6" fill="#A0B0BF"/>
+    <path d="M40 40 V0" stroke="#A0B0BF" stroke-width="2"/>
+    <rect x="24" y="410" width="32" height="10" fill="#A0B0BF"/>
+  </symbol>
+
+  <symbol id="merdeka" viewBox="0 0 100 560">
+    <polygon points="14,560 30,170 50,90 50,560" fill="#AEBFCE"/>
+    <polygon points="50,90 70,170 86,560 50,560" fill="#C6D3DE"/>
+    <path d="M14 560 L50 400 L86 560 M18 440 L50 290 L82 440 M24 320 L50 200 L76 320" stroke="#E1E9EF" stroke-width="1.6" fill="none" opacity=".7"/>
+    <polygon points="47,92 53,92 50,0" fill="#B9C8D5"/>
+  </symbol>
+
+  <symbol id="lamp" viewBox="0 0 50 200">
+    <path d="M12 200 V30 Q12 12 30 12 H38" stroke="#2F4858" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M30 12 h18 l-4 9 h-10z" fill="#2F4858"/>
+    <ellipse cx="39" cy="23" rx="6" ry="2.5" fill="#F3D88A"/>
+    <rect x="7" y="193" width="10" height="7" rx="2" fill="#2F4858"/>
+  </symbol>
+
+  <symbol id="grass" viewBox="0 0 60 40">
+    <path d="M5 40 C8 24 6 14 2 6 C12 16 16 28 16 40Z M18 40 C22 22 26 10 34 2 C30 16 30 30 30 40Z M30 40 C34 28 42 20 56 16 C46 24 42 32 42 40Z" fill="#4E7F5B"/>
+  </symbol>
+
+  <symbol id="hibiscus" viewBox="0 0 60 70">
+    <path d="M30 70 V34" stroke="#4E7F5B" stroke-width="3"/>
+    <path d="M30 52 q-14 -6 -18 -16 q12 2 18 16z" fill="#5D8F62"/>
+    <g fill="#C8483F" transform="translate(30 26)">
+      <ellipse rx="8" ry="12" transform="translate(0 -10)"/><ellipse rx="8" ry="12" transform="rotate(72) translate(0 -10)"/>
+      <ellipse rx="8" ry="12" transform="rotate(144) translate(0 -10)"/><ellipse rx="8" ry="12" transform="rotate(216) translate(0 -10)"/>
+      <ellipse rx="8" ry="12" transform="rotate(288) translate(0 -10)"/>
+    </g>
+    <circle cx="30" cy="26" r="4" fill="#8E1F33"/>
+  </symbol>
+
+  <symbol id="hill" viewBox="0 0 400 120"><path d="M0 120 C70 30 150 6 210 10 C280 14 340 50 400 120Z" fill="#7FB07F"/></symbol>
+
+  <symbol id="shield" viewBox="0 0 100 110">
+    <path d="M50 4 L92 18 V52 C92 80 72 98 50 106 C28 98 8 80 8 52 V18 Z" fill="#15395B"/>
+    <path d="M50 14 L82 25 V52 C82 74 66 88 50 95 C34 88 18 74 18 52 V25 Z" fill="#2A9D80"/>
+    <path d="M50 24 L72 32 V52 C72 68 62 78 50 84 C38 78 28 68 28 52 V32 Z" fill="#15395B"/>
+    <path d="M40 46 Q40 38 52 38 Q62 38 62 44 M60 58 Q60 66 48 66 Q38 66 38 60 M41 47 Q44 52 52 52 Q60 52 60 58" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="check" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="11" fill="#2A9D80"/>
+    <path d="M7 12.5 l3.2 3.2 L17 8.8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#why">Skip the ride</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Sakun home">
+    <img src="assets/sakun-mark.png" alt="" width="36" height="40">
+    <img src="assets/sakun-wordmark.png" alt="Sakun" width="92" height="23">
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#story">Our story</a>
+    <a href="#why">Why Sakun</a>
+    <a href="#pillars">4 Pillars</a>
+    <a href="#fees">How we earn</a>
+    <a href="#legal">Disclaimer</a>
+  </nav>
+  <a class="btn btn-sm magnetic" href="mailto:hello@sakun.my">Talk to us</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="top">
+
+<!-- ============ JOURNEY (pinned, scroll-driven) ============ -->
+<section class="journey" id="story" aria-label="Our story">
+  <div class="scene">
+    <div class="sky"></div>
+
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="src" aria-hidden="true">
+      <svg id="src-ob1" viewBox="0 0 220 240" width="220" height="240">
+          <rect x="30" y="20" width="150" height="205" rx="12" fill="#fff" stroke="#15395B" stroke-width="5"/>
+          <path d="M148 22 L178 52 H148Z" fill="#DCE6EE" stroke="#15395B" stroke-width="4" stroke-linejoin="round"/>
+          <text x="50" y="62" class="t-doc">POLICY</text>
+          <g fill="#C5D0DA">
+            <rect x="50" y="80" width="110" height="4" rx="2"/><rect x="50" y="90" width="96" height="4" rx="2"/>
+            <rect x="50" y="100" width="104" height="4" rx="2"/><rect x="50" y="110" width="88" height="4" rx="2"/>
+            <rect x="50" y="120" width="110" height="4" rx="2"/><rect x="50" y="130" width="70" height="4" rx="2"/>
+            <rect x="50" y="140" width="106" height="4" rx="2"/><rect x="50" y="150" width="98" height="4" rx="2"/>
+            <rect x="50" y="160" width="110" height="4" rx="2"/><rect x="50" y="170" width="80" height="4" rx="2"/>
+            <rect x="50" y="180" width="102" height="4" rx="2"/><rect x="50" y="190" width="92" height="4" rx="2"/>
+          </g>
+          <g class="hl" fill="#FFC94A">
+            <rect x="46" y="96" width="112" height="12" rx="4"/>
+            <rect x="46" y="136" width="112" height="12" rx="4"/>
+            <rect x="46" y="176" width="112" height="12" rx="4"/>
+          </g>
+          <g class="fogA" style="color:#B7C3CD">
+            <use href="#cloud" x="-10" y="40" width="190" height="52"/>
+            <use href="#cloud" x="40" y="96" width="200" height="56"/>
+            <use href="#cloud" x="-20" y="150" width="200" height="56"/>
+            <use href="#cloud" x="60" y="182" width="170" height="48"/>
+          </g>
+          <g class="mag">
+            <circle cx="150" cy="150" r="34" fill="#CDEFF5" fill-opacity=".55" stroke="#15395B" stroke-width="8"/>
+            <path d="M174 174 L204 204" stroke="#15395B" stroke-width="13" stroke-linecap="round"/>
+          </g>
+        </svg>
+      <svg id="src-ob2" viewBox="0 0 260 240" width="260" height="240">
+          <rect x="125" y="34" width="11" height="206" rx="3" fill="#8B5A33"/>
+          <g class="signA">
+            <path d="M28 46 H208 L230 72 L208 98 H28Z" fill="#FF7A59" stroke="#15395B" stroke-width="4" stroke-linejoin="round"/>
+            <text x="40" y="78" class="t-sign">SURRENDER &amp; SWITCH?</text>
+          </g>
+          <g class="signB">
+            <path d="M28 46 H208 L230 72 L208 98 H28Z" fill="#2A9D80" stroke="#15395B" stroke-width="4" stroke-linejoin="round"/>
+            <text x="42" y="78" class="t-sign">KEEP COVER · ASK US</text>
+          </g>
+          <rect x="44" y="110" width="172" height="36" rx="6" fill="#E9EEF2" stroke="#15395B" stroke-width="4"/>
+          <text x="62" y="134" class="t-sign2">Your agent has left</text>
+          <g class="folder">
+            <path d="M150 192 h28 l8 8 h44 v38 h-80z" fill="#FFC94A" stroke="#15395B" stroke-width="4" stroke-linejoin="round"/>
+            <text x="160" y="226" class="t-sign2">Policy</text>
+          </g>
+          <g class="qs" fill="#15395B">
+            <text x="150" y="182" class="t-q">?</text><text x="196" y="172" class="t-q">?</text><text x="226" y="190" class="t-q">?</text>
+          </g>
+          <g class="badge"><use href="#shield" x="200" y="170" width="44" height="48"/></g>
+        </svg>
+      <svg id="src-ob3" viewBox="0 0 380 240" width="380" height="240">
+          <g class="docs">
+            <rect x="270" y="150" width="70" height="86" rx="6" fill="#fff" stroke="#15395B" stroke-width="4" transform="rotate(-6 305 193)"/>
+            <rect x="280" y="146" width="70" height="86" rx="6" fill="#fff" stroke="#15395B" stroke-width="4"/>
+            <path d="M292 168h46M292 180h40M292 192h46M292 204h30" stroke="#C5D0DA" stroke-width="4" stroke-linecap="round"/>
+            <use href="#check" x="326" y="132" width="34" height="34"/>
+          </g>
+          <rect x="22" y="86" width="30" height="154" rx="4" fill="#15395B"/>
+          <rect x="12" y="64" width="50" height="40" rx="8" fill="#15395B"/>
+          <circle cx="37" cy="84" r="8" fill="#FFC94A"/>
+          <g class="arm">
+            <rect x="37" y="76" width="320" height="18" rx="9" fill="#fff" stroke="#15395B" stroke-width="4"/>
+            <g fill="#FF5E5B"><rect x="80" y="78" width="26" height="14"/><rect x="140" y="78" width="26" height="14"/><rect x="200" y="78" width="26" height="14"/><rect x="260" y="78" width="26" height="14"/><rect x="320" y="78" width="26" height="14"/></g>
+          </g>
+          <g class="stampBad"><g transform="rotate(-8 200 140)">
+            <rect x="110" y="116" width="180" height="46" rx="8" fill="#fff" stroke="#E5484D" stroke-width="5"/>
+            <text x="126" y="147" class="t-stamp bad">CLAIM REJECTED</text>
+          </g></g>
+          <g class="stampGood"><g transform="rotate(-4 200 140)">
+            <rect x="96" y="116" width="168" height="46" rx="8" fill="#fff" stroke="#2A9D80" stroke-width="5"/>
+            <text x="110" y="147" class="t-stamp good">APPEAL READY</text>
+          </g></g>
+        </svg>
+      <svg id="src-ob4" viewBox="0 0 300 250" width="300" height="250">
+          <rect x="50" y="94" width="8" height="70" fill="#15395B"/><rect x="242" y="94" width="8" height="70" fill="#15395B"/>
+          <path d="M30 70 H270 V100 q-15 14 -30 0 q-15 14 -30 0 q-15 14 -30 0 q-15 14 -30 0 q-15 14 -30 0 q-15 14 -30 0 q-15 14 -30 0 q-15 14 -30 0 Z" fill="#fff" stroke="#15395B" stroke-width="4" stroke-linejoin="round"/>
+          <g fill="#FF7A59"><rect x="30" y="70" width="30" height="30"/><rect x="90" y="70" width="30" height="30"/><rect x="150" y="70" width="30" height="30"/><rect x="210" y="70" width="30" height="30"/></g>
+          <rect x="36" y="160" width="228" height="86" rx="8" fill="#F4E1A1" stroke="#15395B" stroke-width="4"/>
+          <g class="signC">
+            <rect x="62" y="16" width="176" height="44" rx="10" fill="#15395B"/>
+            <text x="80" y="46" class="t-sign">COMMISSION DESK</text>
+          </g>
+          <g class="signD">
+            <rect x="62" y="16" width="176" height="44" rx="10" fill="#2A9D80"/>
+            <text x="74" y="46" class="t-sign">RM0 FROM INSURERS</text>
+          </g>
+          <g class="coins">
+            <g><circle cx="120" cy="150" r="16" fill="#FFC94A" stroke="#C98B1E" stroke-width="3"/><text x="109" y="156" class="t-coin">RM</text></g>
+            <g><circle cx="152" cy="140" r="16" fill="#FFC94A" stroke="#C98B1E" stroke-width="3"/><text x="141" y="146" class="t-coin">RM</text></g>
+            <g><circle cx="184" cy="150" r="16" fill="#FFC94A" stroke="#C98B1E" stroke-width="3"/><text x="173" y="156" class="t-coin">RM</text></g>
+          </g>
+          <text x="70" y="212" class="t-sign2 paidby">Paid by you, for you</text>
+        </svg>
+      <svg id="src-hub" viewBox="0 0 380 300" width="380" height="300">
+          <rect x="40" y="112" width="300" height="188" rx="6" fill="#FFF7E8" stroke="#15395B" stroke-width="6"/>
+          <polygon points="16,118 190,34 364,118" fill="#2A9D80" stroke="#15395B" stroke-width="6" stroke-linejoin="round"/>
+          <use href="#shield" x="160" y="2" width="60" height="66" class="hub-shield"/>
+          <rect x="105" y="128" width="170" height="44" rx="10" fill="#15395B"/>
+          <text x="190" y="159" text-anchor="middle" class="t-hub">SAKUN</text>
+          <rect x="66" y="190" width="70" height="56" rx="8" fill="#CDEFF5" stroke="#15395B" stroke-width="5"/>
+          <rect x="244" y="190" width="70" height="56" rx="8" fill="#CDEFF5" stroke="#15395B" stroke-width="5"/>
+          <path d="M164 300 V214 a26 26 0 0 1 52 0 V300" fill="#FFC94A" stroke="#15395B" stroke-width="5"/>
+          <circle cx="206" cy="258" r="4" fill="#15395B"/>
+          <g><use href="#bush" x="20" y="262" width="80" height="40"/><use href="#bush" x="282" y="262" width="80" height="40"/></g>
+        </svg>
+    </div>
+
+    <!-- HUD: text that sits on top of the moving world -->
+    <div class="hud">
+      <div class="hero">
+        <p class="eyebrow"><span class="dot"></span> Independent policy guidance · Malaysia</p>
+        <h1 class="hero-title">We don't sell insurance.<br><em>We look out for you.</em></h1>
+        <p class="hero-sub">A team of young Malaysian insurance specialists who earn <strong>zero insurance commissions</strong> — focused purely on independent policy guidance and claim support. People first, before anyone else's commission.</p>
+        <div class="hero-cta">
+          <a class="btn magnetic" href="#pillars">Start a free self-check</a>
+          <a class="btn btn-ghost magnetic" href="#fees">How we're paid</a>
+        </div>
+        <p class="scroll-cue"><span class="mouse"><i></i></span> Scroll to ride along</p>
+      </div>
+
+      <article class="card card-intro">
+        <span class="tag tag-sun">💛 Our story</span>
+        <h2>The gap nobody was sitting in.</h2>
+        <p>Between the insurance company and the sales agent, consumers rarely have an independent specialist looking purely at <em>their</em> policy terms. Along the road, we kept meeting the same four roadblocks.</p>
+      </article>
+
+      <article class="card" data-station="0">
+        <span class="tag"><b>01</b> The fine print</span>
+        <h2>Bought it, never decoded it.</h2>
+        <p>Many Malaysians buy policies without fully understanding complex <mark>exclusions</mark>, <mark>waiting periods</mark> or <mark>co-payment clauses</mark>.</p>
+        <div class="fix"><svg viewBox="0 0 24 24"><use href="#check"/></svg><span>Sakun turns the fine print into plain English, before you commit.</span></div>
+      </article>
+
+      <article class="card" data-station="1">
+        <span class="tag"><b>02</b> Orphan policies</span>
+        <h2>When your agent leaves the industry.</h2>
+        <p>Policyholders are left without ongoing guidance, and often feel pressured to surrender for a new policy, without realising they lose accrued waiting periods.</p>
+        <div class="fix"><svg viewBox="0 0 24 24"><use href="#check"/></svg><span>We give orphan policyholders independent, ongoing admin guidance.</span></div>
+      </article>
+
+      <article class="card" data-station="2">
+        <span class="tag"><b>03</b> Claims</span>
+        <h2>Delayed or rejected. Now what?</h2>
+        <p>Unrepresented policyholders often don't know where to turn for structured documentation help.</p>
+        <div class="fix"><svg viewBox="0 0 24 24"><use href="#check"/></svg><span>Checklists, organised medical documents and appeal / FMOS dossiers.</span></div>
+      </article>
+
+      <article class="card" data-station="3">
+        <span class="tag"><b>04</b> Commissions</span>
+        <h2>Who is your adviser paid by?</h2>
+        <p>Traditional agents are paid commissions by insurance companies when they sell. So we built Sakun the other way round.</p>
+        <div class="fix"><svg viewBox="0 0 24 24"><use href="#check"/></svg><span>Sakun is paid directly by consumers, to look out for your best interest.</span></div>
+      </article>
+
+      <article class="card card-final">
+        <span class="tag tag-sun">🛡️ You've arrived</span>
+        <h2>Welcome to Sakun.</h2>
+        <p>Independent. Plain-English. People first.</p>
+        <a class="btn magnetic" href="#why">Keep scrolling ↓</a>
+      </article>
+
+      <div class="map" aria-hidden="true">
+        <span class="map-track"><span class="map-fill"></span></span>
+        <span class="map-dot" style="--p:0">Start</span>
+        <span class="map-dot" style="--p:.31">01</span>
+        <span class="map-dot" style="--p:.51">02</span>
+        <span class="map-dot" style="--p:.71">03</span>
+        <span class="map-dot" style="--p:.91">04</span>
+        <span class="map-dot map-end" style="--p:1"><img src="assets/sakun-mark.png" alt=""></span>
+      </div>
+      <div class="confetti"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY SAKUN ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <p class="kicker">🛡️ Why Sakun?</p>
+    <p class="why-text">We believe every Malaysian deserves clear, plain-English facts and standardised comparisons before making long-term protection decisions — so you always know <span class="hi hi-sun">what you are paying for</span>, <span class="hi hi-teal">what you are missing</span>, and <span class="hi hi-coral">how to claim when it matters most.</span></p>
+  </div>
+  <div class="floaters" aria-hidden="true">
+    <svg viewBox="0 0 200 90" class="fl fl1"><use href="#cloud"/></svg>
+    <svg viewBox="0 0 200 90" class="fl fl2"><use href="#cloud"/></svg>
+    <svg viewBox="0 0 100 110" class="fl fl3"><use href="#shield"/></svg>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-row"><div class="mq-track">
+    <span>No commissions</span><i></i><span>No sales targets</span><i></i><span>No pressure to switch</span><i></i><span>Plain English</span><i></i><span>Fees agreed upfront</span><i></i>
+    <span>No commissions</span><i></i><span>No sales targets</span><i></i><span>No pressure to switch</span><i></i><span>Plain English</span><i></i><span>Fees agreed upfront</span><i></i>
+  </div></div>
+  <div class="mq-row mq-alt"><div class="mq-track">
+    <span>Life</span><i></i><span>Medical</span><i></i><span>Critical Illness</span><i></i><span>Orphan policies</span><i></i><span>Claim appeals</span><i></i><span>FMOS dossiers</span><i></i>
+    <span>Life</span><i></i><span>Medical</span><i></i><span>Critical Illness</span><i></i><span>Orphan policies</span><i></i><span>Claim appeals</span><i></i><span>FMOS dossiers</span><i></i>
+  </div></div>
+</div>
+
+<!-- ============ 4 PILLARS ============ -->
+<section class="pillars" id="pillars">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="kicker">🚀 How we do it</p>
+      <h2 class="sec-title">Our 4 Pillars</h2>
+      <p class="sec-sub">From your first comparison to your hardest claim: one independent team, with no products to push.</p>
+    </header>
+
+    <div class="stack">
+      <!-- Pillar 1 -->
+      <article class="pillar p1">
+        <div class="p-copy">
+          <span class="p-num">01</span>
+          <div class="chips"><span class="chip chip-free">Free</span></div>
+          <h3>Compare Before Buy</h3>
+          <p>Side-by-side factual comparisons of official <strong>Product Disclosure Sheets (PDS)</strong> for Life, Medical and Critical Illness plans, with <strong>unpaid</strong> links to insurers' official websites.</p>
+          <ul class="ticks"><li>Life</li><li>Medical</li><li>Critical Illness</li></ul>
+        </div>
+        <div class="p-art" aria-hidden="true">
+          <svg viewBox="0 0 320 240">
+            <g class="docL">
+              <rect x="22" y="28" width="118" height="172" rx="14" fill="#fff" stroke="#0E2A45" stroke-width="4"/>
+              <text x="40" y="58" class="t-art">PDS A</text>
+              <rect x="40" y="80" width="82" height="10" rx="5" fill="#E6EEF3"/><rect class="bar" x="40" y="80" width="70" height="10" rx="5" fill="#2A9D80"/>
+              <rect x="40" y="108" width="82" height="10" rx="5" fill="#E6EEF3"/><rect class="bar" x="40" y="108" width="44" height="10" rx="5" fill="#FF7A59"/>
+              <rect x="40" y="136" width="82" height="10" rx="5" fill="#E6EEF3"/><rect class="bar" x="40" y="136" width="60" height="10" rx="5" fill="#FFC94A"/>
+              <rect x="40" y="164" width="82" height="10" rx="5" fill="#E6EEF3"/><rect class="bar" x="40" y="164" width="30" height="10" rx="5" fill="#2A9D80"/>
+            </g>
+            <g class="docR">
+              <rect x="180" y="28" width="118" height="172" rx="14" fill="#fff" stroke="#0E2A45" stroke-width="4"/>
+              <text x="198" y="58" class="t-art">PDS B</text>
+              <rect x="198" y="80" width="82" height="10" rx="5" fill="#E6EEF3"/><rect class="bar" x="198" y="80" width="50" height="10" rx="5" fill="#2A9D80"/>
+              <rect x="198" y="108" width="82" height="10" rx="5" fill="#E6EEF3"/><rect class="bar" x="198" y="108" width="74" height="10" rx="5" fill="#FF7A59"/>
+              <rect x="198" y="136" width="82" height="10" rx="5" fill="#E6EEF3"/><rect class="bar" x="198" y="136" width="36" height="10" rx="5" fill="#FFC94A"/>
+              <rect x="198" y="164" width="82" height="10" rx="5" fill="#E6EEF3"/><rect class="bar" x="198" y="164" width="66" height="10" rx="5" fill="#2A9D80"/>
+            </g>
+            <g class="vs"><circle cx="160" cy="114" r="24" fill="#FFC94A" stroke="#0E2A45" stroke-width="4"/><text x="160" y="122" text-anchor="middle" class="t-vs">VS</text></g>
+            <g><rect x="74" y="208" width="172" height="26" rx="13" fill="#fff" stroke="#0E2A45" stroke-width="3"/><text x="160" y="226" text-anchor="middle" class="t-small">Official site ↗ · unpaid</text></g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Pillar 2 -->
+      <article class="pillar p2">
+        <div class="p-copy">
+          <span class="p-num">02</span>
+          <div class="chips"><span class="chip chip-free">Free self-check</span><span class="chip">One-off audit</span></div>
+          <h3>Cover the Gap</h3>
+          <p>Use our free dropdown <strong>Needs-Based Protection Calculator</strong> to check coverage baselines, or request a one-off <strong>Fine-Print Policy Audit</strong>: a plain-English summary of your existing contract's exclusions, co-payments and overlaps.</p>
+          <ul class="ticks"><li>Exclusions</li><li>Co-payments</li><li>Overlaps</li></ul>
+        </div>
+        <div class="p-art" aria-hidden="true">
+          <svg viewBox="0 0 320 240">
+            <rect x="40" y="14" width="240" height="214" rx="20" fill="#fff" stroke="#0E2A45" stroke-width="4"/>
+            <rect x="62" y="34" width="196" height="30" rx="9" fill="#F1F5F8" stroke="#C5D0DA" stroke-width="2"/>
+            <text x="76" y="54" class="t-small">Age: 30 – 39</text><path d="M240 46 l6 6 l6 -6" stroke="#0E2A45" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect x="62" y="74" width="196" height="30" rx="9" fill="#F1F5F8" stroke="#C5D0DA" stroke-width="2"/>
+            <text x="76" y="94" class="t-small">Dependants: 2</text><path d="M240 86 l6 6 l6 -6" stroke="#0E2A45" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M90 204 A70 70 0 0 1 230 204" stroke="#E6EEF3" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <path class="gauge" d="M90 204 A70 70 0 0 1 230 204" stroke="#2A9D80" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <text x="160" y="190" text-anchor="middle" class="t-big">72%</text>
+            <text x="160" y="212" text-anchor="middle" class="t-small">coverage baseline</text>
+            <g class="mag2"><circle cx="262" cy="150" r="24" fill="#CDEFF5" fill-opacity=".7" stroke="#0E2A45" stroke-width="6"/><path d="M279 167 L298 186" stroke="#0E2A45" stroke-width="9" stroke-linecap="round"/></g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Pillar 3 -->
+      <article class="pillar p3">
+        <div class="p-copy">
+          <span class="p-num">03</span>
+          <div class="chips"><span class="chip chip-free">Free Basic</span><span class="chip">Annual Plans</span></div>
+          <h3>Policy Vault &amp; Literacy Q&amp;A</h3>
+          <p>Store your policy details in one place with our <strong>Free Basic</strong> tier, or upgrade to an <strong>Annual Plan</strong> for:</p>
+          <ul class="ticks"><li>Family-wide policy organisation</li><li>Renewal &amp; medical-inflation reminders</li><li>A 1-Page Emergency Family Card</li><li>Direct Online Q&amp;A in plain English</li></ul>
+        </div>
+        <div class="p-art" aria-hidden="true">
+          <svg viewBox="0 0 320 240">
+            <rect x="34" y="30" width="172" height="176" rx="18" fill="#15395B"/>
+            <rect x="50" y="46" width="140" height="144" rx="12" fill="#1F4E78"/>
+            <g class="dial">
+              <circle cx="120" cy="118" r="34" fill="#FFC94A" stroke="#0E2A45" stroke-width="4"/>
+              <g stroke="#0E2A45" stroke-width="3" stroke-linecap="round"><path d="M120 88v8M120 140v8M90 118h8M142 118h8M99 97l5 5M136 134l5 5M99 139l5 -5M136 102l5 -5"/></g>
+              <circle cx="120" cy="118" r="8" fill="#0E2A45"/><path d="M120 118 V96" stroke="#0E2A45" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <rect x="50" y="206" width="22" height="12" rx="3" fill="#0E2A45"/><rect x="168" y="206" width="22" height="12" rx="3" fill="#0E2A45"/>
+            <g class="fcard">
+              <rect x="176" y="96" width="122" height="78" rx="12" fill="#fff" stroke="#0E2A45" stroke-width="4"/>
+              <rect x="190" y="110" width="22" height="22" rx="5" fill="#FF7A59"/><path d="M201 115v12M195 121h12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="220" y="126" class="t-tiny">Emergency</text>
+              <path d="M190 146h92M190 158h70" stroke="#C5D0DA" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g class="bell">
+              <path d="M262 30 a18 18 0 0 1 18 18 v14 l6 8 h-48 l6 -8 v-14 a18 18 0 0 1 18 -18z" fill="#FFC94A" stroke="#0E2A45" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="262" cy="76" r="6" fill="#0E2A45"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Pillar 4 -->
+      <article class="pillar p4">
+        <div class="p-copy">
+          <span class="p-num">04</span>
+          <div class="chips"><span class="chip">Fixed administrative fees</span></div>
+          <h3>Claim Guidance &amp; Appeal Support</h3>
+          <p>Hands-on clerical guidance for orphan policyholders and families who genuinely don't know how to file a claim or challenge a rejection: walking you through required checklists, organising medical documents, and preparing formal appeal or <strong>Financial Markets Ombudsman Service (FMOS)</strong> dossiers, priced strictly on file complexity.</p>
+        </div>
+        <div class="p-art" aria-hidden="true">
+          <svg viewBox="0 0 320 240">
+            <rect x="40" y="22" width="168" height="208" rx="16" fill="#fff" stroke="#0E2A45" stroke-width="4"/>
+            <rect x="92" y="10" width="64" height="24" rx="8" fill="#15395B"/>
+            <g class="rows">
+              <rect x="62" y="60" width="22" height="22" rx="6" fill="none" stroke="#0E2A45" stroke-width="3"/><path class="tick" d="M66 71 l5 5 l10 -11" stroke="#2A9D80" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="66" width="92" height="9" rx="4.5" fill="#C5D0DA"/>
+              <rect x="62" y="100" width="22" height="22" rx="6" fill="none" stroke="#0E2A45" stroke-width="3"/><path class="tick" d="M66 111 l5 5 l10 -11" stroke="#2A9D80" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="106" width="76" height="9" rx="4.5" fill="#C5D0DA"/>
+              <rect x="62" y="140" width="22" height="22" rx="6" fill="none" stroke="#0E2A45" stroke-width="3"/><path class="tick" d="M66 151 l5 5 l10 -11" stroke="#2A9D80" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="146" width="88" height="9" rx="4.5" fill="#C5D0DA"/>
+              <rect x="62" y="180" width="22" height="22" rx="6" fill="none" stroke="#0E2A45" stroke-width="3"/><path class="tick" d="M66 191 l5 5 l10 -11" stroke="#2A9D80" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="186" width="64" height="9" rx="4.5" fill="#C5D0DA"/>
+            </g>
+            <g class="folder2">
+              <path d="M196 118 h40 l10 12 h56 v86 h-106z" fill="#FFC94A" stroke="#0E2A45" stroke-width="4" stroke-linejoin="round"/>
+              <text x="249" y="184" text-anchor="middle" class="t-art">FMOS</text>
+              <text x="249" y="202" text-anchor="middle" class="t-tiny">dossier</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVENUE ============ -->
+<section class="fees" id="fees">
+  <div class="wrap fees-grid">
+    <div class="fees-left" data-reveal>
+      <p class="kicker kicker-light">💰 How Sakun earns revenue</p>
+      <h2 class="sec-title light">100% transparent.</h2>
+      <p class="rm-label">Received from insurers, takaful operators &amp; sales agents</p>
+      <p class="rm"><span class="rm-cur">RM</span><span class="rm-num" id="rmNum">0</span></p>
+      <div class="stamp" aria-hidden="true">ZERO<br>COMMISSION</div>
+    </div>
+    <div class="fees-right">
+      <p class="fees-intro" data-reveal>Our operations are funded strictly through transparent, upfront consumer fees:</p>
+      <div class="fee" data-reveal>
+        <span class="fee-ic">🔍</span>
+        <div><h3>One-off Fine-Print Policy Audits</h3><p>A plain-English summary of your existing contract.</p></div>
+      </div>
+      <div class="fee" data-reveal>
+        <span class="fee-ic">🗂️</span>
+        <div><h3>Annual digital vault subscriptions</h3><p>Family-wide organisation, reminders and Q&amp;A.</p></div>
+      </div>
+      <div class="fee" data-reveal>
+        <span class="fee-ic">📋</span>
+        <div><h3>Fixed clerical claim documentation fees</h3><p>Agreed upfront, before any work begins.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEGAL ============ -->
+<section class="legal" id="legal">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="kicker">⚖️ The fine print, about us</p>
+      <h2 class="sec-title">Regulatory position &amp; PDPA</h2>
+    </header>
+    <div class="legal-grid">
+      <div class="legal-card" data-reveal>
+        <h3>Regulatory position</h3>
+        <p>Sakun (sakun.my) is operated by <strong>SAKUN HUB</strong> (SSM Registered — MSIC 63120).</p>
+        <p>Sakun provides factual insurance information, educational tools, and clerical documentation analysis only. We are not a licensed insurer, takaful operator, insurance broker, financial adviser, legal firm, or licensed loss adjuster under the Financial Services Act 2013 (FSA) or Islamic Financial Services Act 2013 (IFSA), and we do not advise consumers to buy, cancel, or switch any policy.</p>
+        <p>All Pillar 4 administrative fees are fixed upfront based solely on clerical workload and do not guarantee or determine claim outcomes.</p>
+      </div>
+      <div class="legal-card" data-reveal>
+        <h3>PDPA privacy notice</h3>
+        <p>All policy details and documents are voluntarily submitted, encrypted, never shared with any insurer or sales agent, and permanently deleted upon request via <a href="mailto:hello@sakun.my">hello@sakun.my</a>.</p>
+        <ul class="ticks small"><li>Encrypted</li><li>Never shared with insurers or agents</li><li>Deleted on request</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-cta" data-reveal>
+      <h2>Got a policy question?<br><span>Ask someone with no commission to earn.</span></h2>
+      <a class="btn btn-sun magnetic" href="mailto:hello@sakun.my">hello@sakun.my</a>
+    </div>
+    <div class="foot-road" aria-hidden="true">
+      <div class="mini-buddy"><svg viewBox="0 0 100 110"><use href="#shield"/></svg></div>
+    </div>
+    <div class="foot-meta">
+      <img src="assets/sakun-logo-tight.png" alt="Sakun" width="84" height="84">
+      <p>© 2026 SAKUN HUB · SSM Registered · MSIC 63120<br>Factual information &amp; clerical support only. Not a licensed insurer, broker or financial adviser.</p>
+    </div>
+    <div class="credit">
+      <span>Designed by</span>
+      <!-- Automera website link: change this <span> to <a class="credit-logo" href="https://YOUR-AUTOMERA-URL" target="_blank" rel="noopener"> ... </a> -->
+      <span class="credit-logo"><img src="assets/automera.png" alt="Automera" width="134" height="51"></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Animation stack: GSAP core + ScrollTrigger + SplitText + DrawSVG, Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/sections.js"></script>
+</body>
+</html>
