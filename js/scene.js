@@ -91,10 +91,10 @@
   };
 
   /* an instance = a pool scaled to a box, particles sorted by colour bucket */
-  function instance(pool, w, h, density, size, nOverride) {
+  function instance(pool, w, h, density, size, nOverride, edgeMin = 0.45) {
     let n = nOverride || Math.round(w * h * pool.cover * density);
-    n = Math.max(12, Math.min(n, 7000));
-    const ne = Math.min(pool.e.length / 3, Math.round(n * Math.max(0.45, pool.edgeShare)));
+    n = Math.max(12, Math.min(n, 9000));
+    const ne = Math.min(pool.e.length / 3, Math.round(n * Math.max(edgeMin, pool.edgeShare)));
     const nf = Math.min(pool.f.length / 3, n - ne);
     const tmp = [];
     const take = (arr, cnt) => { for (let k = 0; k < cnt; k++) { const j = ((Math.random() * arr.length / 3) | 0) * 3; tmp.push([arr[j] * w, arr[j + 1] * h, arr[j + 2]]); } };
@@ -169,15 +169,16 @@
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     roadH = Math.round(Math.min(170, Math.max(80, H * (mobile ? 0.15 : 0.19))));
     const dens = mobile ? 0.7 : 1;
+    const sceneDens = mobile ? 2.2 : 1, sceneSize = mobile ? 0.85 : 1;
     scene.style.setProperty('--road-h', roadH + 'px');
 
     const L = (speed, alpha) => ({ speed, alpha, items: [] });
     const MID = mobile ? 0.8 : 0.55;
-    layers = { clouds: L(0.12, 0.7), far: L(0.25, mobile ? 0.45 : 0.38), mid: L(MID, mobile ? 0.75 : 0.62), road: L(1, 0.75), front: L(1.35, 0.9) };
+    layers = { clouds: L(0.12, 0.7), far: L(0.25, mobile ? 0.6 : 0.42), mid: L(MID, mobile ? 0.88 : 0.66), road: L(1, 0.75), front: L(1.35, 0.9) };
     const HS = mobile ? Math.min(1, (W * 1.7) / H) : 1;   // phones: size scenery by width so it doesn't crowd
     const add = (layer, pool, x, h0, bottom, density, size, extra = {}) => {
       const p = POOLS[pool], h = h0 * HS, w = h * p.aspect;
-      const it = instance(p, w, h, density * dens, size);
+      const it = instance(p, w, h, density * sceneDens * (extra.mark ? (mobile ? 1.5 : 1.25) : 1), size * sceneSize, 0, extra.mark ? (mobile ? 0.8 : 0.6) : 0.45);
       Object.assign(it, { x, top: H - bottom - h }, extra);
       layers[layer].items.push(it);
       return it;
@@ -198,33 +199,39 @@
       add('far', 'hill', x, H * (0.1 + r() * 0.12), roadH + H * 0.02, 0.012, 1.2);
     }
     for (let x = 0; x < span(0.25); x += W * (0.035 + r() * 0.05)) {
-      if (zoneOf(x, 0.25) > 3.0) add('far', 'office', x, H * (0.14 + r() * 0.24), roadH + H * 0.03, 0.03, 1.2);
+      if (!mobile && zoneOf(x, 0.25) > 3.0) add('far', 'office', x, H * (0.14 + r() * 0.24), roadH + H * 0.03, 0.03, 1.2);
     }
-    add('far', 'maybank', at(0.25, 3.7, 0.62), H * 0.5, roadH + H * 0.03, 0.055, 1.3, { label: 'Menara Maybank' });
-    add('far', 'merdeka', at(0.25, 4.05, 0.5), H * 0.66, roadH + H * 0.03, 0.05, 1.3, { label: 'Merdeka 118' });
-    add('far', 'kltower', at(0.25, 4.4, 0.3), H * 0.5, roadH + H * 0.03, 0.06, 1.3, { label: 'Menara KL' });
-    add('far', 'twins', at(0.25, 4.95, 0.66), H * 0.64, roadH + H * 0.03, 0.05, 1.3, { label: 'Petronas Twin Towers · KLCC' });
+    if (mobile) {
+      add('far', 'merdeka', at(0.25, 3.75, 0.72), H * 0.6, roadH + H * 0.03, 0.05, 1.3, { mark: true });
+      add('far', 'kltower', at(0.25, 4.2, 0.2), H * 0.48, roadH + H * 0.03, 0.06, 1.3, { mark: true });
+      add('far', 'twins', at(0.25, 4.95, 0.58), H * 0.6, roadH + H * 0.03, 0.05, 1.3, { mark: true });
+    } else {
+      add('far', 'maybank', at(0.25, 3.7, 0.62), H * 0.5, roadH + H * 0.03, 0.055, 1.3, { mark: true });
+      add('far', 'merdeka', at(0.25, 4.05, 0.5), H * 0.66, roadH + H * 0.03, 0.05, 1.3, { mark: true });
+      add('far', 'kltower', at(0.25, 4.4, 0.3), H * 0.5, roadH + H * 0.03, 0.06, 1.3, { mark: true });
+      add('far', 'twins', at(0.25, 4.95, 0.66), H * 0.64, roadH + H * 0.03, 0.05, 1.3, { mark: true });
+    }
 
     r = rng(23);
     const marks = [
       ['afamosa', 1.68, 0.17, 'A Famosa · Melaka'], ['christchurch', 1.98, 0.22, 'Christ Church · Melaka'], ['clocktower', 2.3, 0.23, 'Stadthuys · Melaka'],
       ['jamek', 2.68, 0.26, 'Masjid Jamek · KL'], ['samad', 3.02, 0.26, 'Sultan Abdul Samad Building'], ['klstation', 3.4, 0.24, 'KL Railway Station']
     ].filter(([id]) => !mobile || !['christchurch', 'klstation'].includes(id)).map(([id, w0, hf, label]) => {
-      if (mobile) w0 = { afamosa: 1.5, clocktower: 2.15, jamek: 2.8, samad: 3.45 }[id];
-      const h = H * hf * HS * (mobile ? 0.9 : 1), w = h * POOLS[id].aspect, x = at(MID, w0, 0.5) - w / 2;
+      if (mobile) w0 = { afamosa: 1.3, clocktower: 2.1, jamek: 2.9, samad: 3.7 }[id];
+      const h = H * hf * HS * (mobile ? 1.15 : 1), w = h * POOLS[id].aspect, x = at(MID, w0, 0.5) - w / 2;
       return { id, x, h, w, label };
     });
     for (let x = -W * 0.05; x < span(MID);) {
-      const m = marks.find(mk => !mk.done && x > mk.x - W * 0.12 && x < mk.x + mk.w);
-      if (m) { add('mid', m.id, m.x, m.h / HS, ground, 0.075, 1.4, { label: m.label }); m.done = true; x = m.x + m.w + W * 0.04; continue; }
+      const m = marks.find(mk => !mk.done && x > mk.x - W * (mobile ? 0.3 : 0.12) && x < mk.x + mk.w);
+      if (m) { add('mid', m.id, m.x, m.h / HS, ground, 0.075, 1.4, { mark: true }); m.done = true; x = m.x + m.w + W * (mobile ? 0.25 : 0.04); continue; }
       const z = zoneOf(x, MID), pick = r();
       let id, h;
       if (z < 1.55) {
         [id, h] = pick < 0.34 ? ['palm', H * (0.26 + r() * 0.08)] : pick < 0.64 ? ['kampung', H * (0.17 + r() * 0.03)] : pick < 0.86 ? ['raintree', H * (0.16 + r() * 0.04)] : ['bush', H * 0.05];
       } else if (z < 3.6) {
-        [id, h] = pick < 0.75 ? ['shophouse', H * (0.2 + r() * 0.04)] : ['raintree', H * 0.17];
+        [id, h] = mobile ? (pick < 0.5 ? ['raintree', H * 0.15] : ['bush', H * 0.05]) : pick < 0.75 ? ['shophouse', H * (0.2 + r() * 0.04)] : ['raintree', H * 0.17];
       } else {
-        [id, h] = pick < 0.6 ? ['office', H * (0.28 + r() * 0.16)] : pick < 0.85 ? ['raintree', H * 0.17] : ['palm', H * 0.26];
+        [id, h] = mobile ? (pick < 0.6 ? ['raintree', H * 0.15] : ['palm', H * 0.24]) : pick < 0.6 ? ['office', H * (0.28 + r() * 0.16)] : pick < 0.85 ? ['raintree', H * 0.17] : ['palm', H * 0.26];
       }
       const it = add('mid', id, x, h, ground, id === 'bush' ? 0.1 : 0.06, 1.4);
       x += it.w + W * (0.02 + r() * 0.07);
@@ -338,18 +345,6 @@
       vis.push([it, X]);
     }
     ctx.globalAlpha = layer.alpha;
-    let lastRight = -1e9;
-    ctx.font = `600 ${mobile ? 9 : 11}px 'Plus Jakarta Sans', sans-serif`; ctx.textAlign = 'center';
-    for (const [it, X] of vis) {
-      if (!it.label) continue;
-      const txt = it.label.toUpperCase(), tw = ctx.measureText(txt).width;
-      const cx = X + it.w / 2, cy = it.top - 14;
-      if (cx - tw / 2 < lastRight + 10) continue;          // never let captions collide
-      lastRight = cx + tw / 2;
-      ctx.globalAlpha = 0.75; ctx.fillStyle = PAL[C.cream];
-      ctx.fillText(txt, cx, cy);
-      ctx.fillRect(cx - 0.5, cy + 4, 1, 7);
-    }
     ctx.globalAlpha = layer.alpha;
     for (let b = 0; b < NB; b++) {
       ctx.fillStyle = PAL[b];
