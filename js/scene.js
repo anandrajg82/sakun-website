@@ -172,8 +172,9 @@
     scene.style.setProperty('--road-h', roadH + 'px');
 
     const L = (speed, alpha) => ({ speed, alpha, items: [] });
-    layers = { clouds: L(0.12, 0.7), far: L(0.25, 0.38), mid: L(0.55, 0.62), road: L(1, 0.75), front: L(1.35, 0.9) };
-    const HS = mobile ? Math.min(1, (W * 1.25) / H) : 1;   // phones: size scenery by width so it doesn't crowd
+    const MID = mobile ? 0.8 : 0.55;
+    layers = { clouds: L(0.12, 0.7), far: L(0.25, mobile ? 0.45 : 0.38), mid: L(MID, mobile ? 0.75 : 0.62), road: L(1, 0.75), front: L(1.35, 0.9) };
+    const HS = mobile ? Math.min(1, (W * 1.7) / H) : 1;   // phones: size scenery by width so it doesn't crowd
     const add = (layer, pool, x, h0, bottom, density, size, extra = {}) => {
       const p = POOLS[pool], h = h0 * HS, w = h * p.aspect;
       const it = instance(p, w, h, density * dens, size);
@@ -209,14 +210,14 @@
       ['afamosa', 1.68, 0.17, 'A Famosa · Melaka'], ['christchurch', 1.98, 0.22, 'Christ Church · Melaka'], ['clocktower', 2.3, 0.23, 'Stadthuys · Melaka'],
       ['jamek', 2.68, 0.26, 'Masjid Jamek · KL'], ['samad', 3.02, 0.26, 'Sultan Abdul Samad Building'], ['klstation', 3.4, 0.24, 'KL Railway Station']
     ].filter(([id]) => !mobile || !['christchurch', 'klstation'].includes(id)).map(([id, w0, hf, label]) => {
-      if (mobile) w0 = { afamosa: 1.62, clocktower: 2.2, jamek: 2.78, samad: 3.36 }[id];
-      const h = H * hf * HS * (mobile ? 0.82 : 1), w = h * POOLS[id].aspect, x = at(0.55, w0, 0.5) - w / 2;
+      if (mobile) w0 = { afamosa: 1.5, clocktower: 2.15, jamek: 2.8, samad: 3.45 }[id];
+      const h = H * hf * HS * (mobile ? 0.9 : 1), w = h * POOLS[id].aspect, x = at(MID, w0, 0.5) - w / 2;
       return { id, x, h, w, label };
     });
-    for (let x = -W * 0.05; x < span(0.55);) {
+    for (let x = -W * 0.05; x < span(MID);) {
       const m = marks.find(mk => !mk.done && x > mk.x - W * 0.12 && x < mk.x + mk.w);
       if (m) { add('mid', m.id, m.x, m.h / HS, ground, 0.075, 1.4, { label: m.label }); m.done = true; x = m.x + m.w + W * 0.04; continue; }
-      const z = zoneOf(x, 0.55), pick = r();
+      const z = zoneOf(x, MID), pick = r();
       let id, h;
       if (z < 1.55) {
         [id, h] = pick < 0.34 ? ['palm', H * (0.26 + r() * 0.08)] : pick < 0.64 ? ['kampung', H * (0.17 + r() * 0.03)] : pick < 0.86 ? ['raintree', H * (0.16 + r() * 0.04)] : ['bush', H * 0.05];

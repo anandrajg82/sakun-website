@@ -28,6 +28,8 @@
       onToggle: s => s.isActive && links.forEach(l => l.classList.toggle('active', l === a))
     });
   });
+  // phones: floating "Talk to us" appears after the ride, hides again at the footer CTA
+  ScrollTrigger.create({ trigger: '#why', start: 'top 85%', endTrigger: '.foot', end: 'top 85%', toggleClass: { targets: '.fab', className: 'show' } });
   const nav = $('#nav');
   ScrollTrigger.create({
     start: 'top -120', end: 'max',
