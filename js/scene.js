@@ -114,7 +114,7 @@
   const morph = ST.map(() => ({ p: 0 })), hubM = { p: 0 };
   window.sakun.debug = { world, morph };
 
-  let W, H, dpr, roadH, mobile, rider = {}, layers = {}, obs = [], hub = null, POOLS = null;
+  let W, H, dpr, roadH, mobile, rider = {}, layers = {}, obs = [], crowd = [], POOLS = null;
   const TEXTS = {};
 
   /* ---------- obstacle states: which parts show before / after Sakun ---------- */
@@ -122,8 +122,7 @@
     ob1: { A: ['.hl', '.mag'], B: ['.fogA'] },
     ob2: { A: ['.signB', '.badge'], B: ['.signA', '.qs'] },
     ob3: { A: ['.stampGood', '.docs'], B: ['.stampBad'], Bfix: c => c.querySelector('.arm').setAttribute('transform', 'rotate(-76 37 85)') },
-    ob4: { A: ['.signD', '.paidby'], B: ['.signC', '.coins'] },
-    hub: { A: [], B: [] }
+    ob4: { A: ['.signD', '.paidby'], B: ['.signC', '.coins'] }
   };
   function stateMarkup(svg, remove, fix) {
     const c = svg.cloneNode(true);
@@ -148,7 +147,7 @@
   }
 
   async function loadPools() {
-    const ids = ['afamosa', 'christchurch', 'klstation', 'maybank', 'cloud', 'palm', 'raintree', 'bush', 'kampung', 'shophouse', 'clocktower', 'jamek', 'samad', 'office', 'twins', 'kltower', 'merdeka', 'lamp', 'grass', 'hibiscus', 'hill', 'shield'];
+    const ids = ['p_malayw', 'p_malaym', 'p_chinesew', 'p_indianw', 'p_sikhm', 'p_child', 'afamosa', 'christchurch', 'klstation', 'maybank', 'cloud', 'palm', 'raintree', 'bush', 'kampung', 'shophouse', 'clocktower', 'jamek', 'samad', 'office', 'twins', 'kltower', 'merdeka', 'lamp', 'grass', 'hibiscus', 'hill', 'shield'];
     const P = {};
     await Promise.all(ids.map(async id => { P[id] = await symbolPool(id); }));
     await Promise.all(Object.keys(STATES).map(async id => {
@@ -256,10 +255,20 @@
       return { id, x: ST[i] * W, top: H - roadH * 0.6 - obH, w, h: obH, A, B, N,
         ang: Float32Array.from({ length: N }, () => Math.random() * 6.283), rad: Float32Array.from({ length: N }, () => Math.random()) };
     });
-    const hubH = H * (mobile ? 0.2 : 0.42), hp = POOLS.hubB, hw = hubH * hp.aspect;
-    const hubI = instance(hp, hw, hubH, 0, 1.6, Math.round(hw * hubH * hp.cover * 0.16 * dens));
-    const sc = Float32Array.from({ length: hubI.n * 2 }, (_, k) => k % 2 ? -H * (0.2 + Math.random() * 0.8) : (Math.random() - 0.3) * W * 1.2);
-    hub = { x: (mobile ? MAXX + 0.42 : HUB) * W, top: H - roadH * 0.6 - hubH, w: hw, h: hubH, I: hubI, sc };
+    /* arrival: Malaysians of every background, standing together */
+    const order = mobile ? ['p_malayw', 'p_chinesew', 'p_indianw', 'p_malaym']
+                         : ['p_malaym', 'p_chinesew', 'p_child', 'p_indianw', 'p_sikhm', 'p_malayw'];
+    const adultH = H * (mobile ? 0.21 : 0.28);
+    let cx = (MAXX + (mobile ? 0.47 : 0.58)) * W;
+    crowd = order.map((id, i) => {
+      const pool = POOLS[id];
+      const h = adultH * (id === 'p_child' ? 0.64 : ['p_chinesew', 'p_malayw', 'p_indianw'].includes(id) ? 0.93 : 1), w = h * pool.aspect;
+      const I = instance(pool, w, h, 0, mobile ? 1.25 : 1.45, Math.round(w * h * pool.cover * (mobile ? 0.45 : 0.24)), 0.62);
+      const sc = Float32Array.from({ length: I.n * 2 }, (_, k) => k % 2 ? -H * (0.15 + Math.random() * 0.7) : (Math.random() - 0.5) * W * 0.8);
+      const c = { x: cx, top: H - roadH * 0.4 - h, w, h, I, sc, ph: Math.random() * 6.28, i };
+      cx += w * 0.8;
+      return c;
+    });
 
     buildRider();
     buildDust();
@@ -438,19 +447,24 @@
       drawTexts(T.B, X, o.top, o.h, T.vh, sstep(0.55, 0.85, p));
     });
   }
-  function drawHub() {
-    const X = hub.x - world.x * W, p = hubM.p;
-    if (X > W + 40 || p <= 0.001) return;
-    const I = hub.I, e = ease(p);
-    let cur = -1;
-    ctx.globalAlpha = Math.min(1, p * 3);
-    for (let k = 0; k < I.n; k++) {
-      const b = I.bs[k];
-      if (b !== cur) { ctx.fillStyle = PAL[b]; cur = b; }
-      const x = hub.sc[k * 2] + (I.xs[k] - hub.sc[k * 2]) * e, y = hub.sc[k * 2 + 1] + (I.ys[k] - hub.sc[k * 2 + 1]) * e;
-      ctx.fillRect(X + x, hub.top + y, I.ss[k], I.ss[k]);
+  function drawCrowd(t) {
+    const P = hubM.p;
+    if (P <= 0.001) return;
+    for (const c of crowd) {
+      const X = c.x - world.x * W;
+      if (X > W + 40 || X + c.w < -40) continue;
+      const p = Math.min(1, Math.max(0, P * 1.5 - c.i * 0.1));
+      if (p <= 0) continue;
+      const e = ease(p), bob = Math.sin(t * 1.8 + c.ph) * 1.3 * e, I = c.I;
+      ctx.globalAlpha = Math.min(1, p * 2.5);
+      let cur = -1;
+      for (let k = 0; k < I.n; k++) {
+        const b = I.bs[k];
+        if (b !== cur) { ctx.fillStyle = PAL[b]; cur = b; }
+        const x = c.sc[k * 2] + (I.xs[k] - c.sc[k * 2]) * e, y = c.sc[k * 2 + 1] + (I.ys[k] - c.sc[k * 2 + 1]) * e;
+        ctx.fillRect(X + x, c.top + y + bob, I.ss[k], I.ss[k]);
+      }
     }
-    drawTexts(TEXTS.hub.B, X, hub.top, hub.h, TEXTS.hub.vh, sstep(0.75, 1, p));
   }
 
   let last = 0, vel = 0;
@@ -525,7 +539,7 @@
     drawSun(t); drawDust(t);
     drawLayer(layers.clouds, t); drawLayer(layers.far, t); drawLayer(layers.mid, t);
     drawRoad(); drawLayer(layers.road, t);
-    drawObstacles(); drawHub(); drawRider(t);
+    drawObstacles(); drawCrowd(t); drawRider(t);
     drawLayer(layers.front, t);
     ctx.globalAlpha = 1;
   }

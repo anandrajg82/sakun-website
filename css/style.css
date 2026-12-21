@@ -398,3 +398,4 @@ section,footer{scroll-margin-top:80px}
 }
 @media (max-width:350px){.pillar-tabs button b{display:none}}
 @media (max-width:420px){.pillar-tabs button b{display:none}.pillar-tabs button{font-size:13px}}
+@media (max-width:760px){.floaters .fl2{display:none}.why{padding-bottom:120px}}
